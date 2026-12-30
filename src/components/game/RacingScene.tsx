@@ -325,6 +325,7 @@ export default function RacingScene() {
   const [speed, setSpeed] = useState(0);
   const [distance, setDistance] = useState(0);
   const [status, setStatus] = useState<"ready" | "running" | "crashed">("ready");
+  const [raceKey, setRaceKey] = useState(0);
   const controls = useRef<Record<string, boolean>>({});
 
   const setControl = (key: string, pressed: boolean) => {
@@ -332,8 +333,10 @@ export default function RacingScene() {
   };
 
   const start = () => {
+    controls.current = {};
     setSpeed(0);
     setDistance(0);
+    setRaceKey((current) => current + 1);
     setStatus("running");
   };
 
@@ -342,6 +345,7 @@ export default function RacingScene() {
       <Canvas shadows dpr={[1, 1.5]}>
         <PerspectiveCamera makeDefault position={[0, 3.2, 14]} fov={62} />
         <Track
+          key={raceKey}
           running={status === "running"}
           onSpeed={setSpeed}
           onDistance={setDistance}
